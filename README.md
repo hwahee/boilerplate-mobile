@@ -102,19 +102,19 @@ DB 없이 바로 실행하려면 `.env`에서 `DB_DRIVER=memory`로 바꾸면 �
 
 `bun install`은 워크스페이스 루트에서 한 번만 실행하면 앱 의존성까지 함께 설치됩니다.
 
-| 명령                           | 설명                                                                       |
-| ------------------------------ | -------------------------------------------------------------------------- |
-| `bun run dev`                  | 개발 모드. 서버 자동 재시작 + 클라이언트 HMR                               |
-| `bun run dev:mobile`           | Expo 개발 서버 (`APP_ENV=staging` 버전은 `dev:mobile:staging`)             |
-| `bun test`                     | 단위 + API 통합 + 앱 로직 테스트. 외부 환경 불필요 (in-memory DB)          |
-| `bun run check`                | prettier + eslint + tsc(웹·앱) + knip + test 전체 게이트 (pre-push와 동일) |
-| `bun run build`                | 프로덕션 빌드 → `dist/` (서버가 클라이언트를 포함하는 단일 산출물)         |
-| `bun run start`                | 빌드 산출물 실행                                                           |
-| `bun run db:*`                 | `db:up` / `db:migrate` / `db:seed` / `db:setup`                            |
-| `bun run typecheck:mobile`     | 앱만 타입체크 (앱은 React Native 타입 환경이라 tsconfig가 분리됨)          |
-| `bun run chat:load`            | 채팅 부하 테스트: 한 방에 N명 입장 + 메시지 전송 (`[인원] [메시지 수]`)    |
-| `bun run storage:gdrive-setup` | 구글 드라이브 저장소 1회 설정: 로그인 → 폴더 생성 → 환경 변수 출력         |
-| `bun run compiler:report`      | React Compiler가 컴파일하지 못한 컴포넌트·훅 목록 (`--all`: 전부)          |
+| 명령                           | 설명                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| `bun run dev`                  | 개발 모드. 서버 자동 재시작 + 클라이언트 HMR                            |
+| `bun run dev:mobile`           | Expo 개발 서버 (`APP_ENV=staging` 버전은 `dev:mobile:staging`)          |
+| `bun test`                     | 단위 + API 통합 + 앱 로직 테스트. 외부 환경 불필요 (in-memory DB)       |
+| `bun run check`                | prettier + eslint + tsc(웹·앱) + knip + test 전체 게이트 (CI와 동일)    |
+| `bun run build`                | 프로덕션 빌드 → `dist/` (서버가 클라이언트를 포함하는 단일 산출물)      |
+| `bun run start`                | 빌드 산출물 실행                                                        |
+| `bun run db:*`                 | `db:up` / `db:migrate` / `db:seed` / `db:setup`                         |
+| `bun run typecheck:mobile`     | 앱만 타입체크 (앱은 React Native 타입 환경이라 tsconfig가 분리됨)       |
+| `bun run chat:load`            | 채팅 부하 테스트: 한 방에 N명 입장 + 메시지 전송 (`[인원] [메시지 수]`) |
+| `bun run storage:gdrive-setup` | 구글 드라이브 저장소 1회 설정: 로그인 → 폴더 생성 → 환경 변수 출력      |
+| `bun run compiler:report`      | React Compiler가 컴파일하지 못한 컴포넌트·훅 목록 (`--all`: 전부)       |
 
 ## 아키텍처 결정
 
@@ -518,8 +518,8 @@ bun run dev:mobile        # Expo 개발 서버
 - **GitHub Actions** (`.github/workflows/ci.yml`): 모든 push마다
   prettier → eslint → tsc(웹·앱) → knip → test → build. 네이티브 빌드는 느리고
   서명 자격 증명이 필요하므로 `native-build.yml`(수동/태그 트리거)로 분리했습니다.
-- **husky + lint-staged**: pre-commit에 staged 파일 lint/format, pre-push에
-  `bun run check` 전체 게이트.
+- **husky + lint-staged**: pre-commit에 staged 파일 lint/format. push 전 전체 게이트는 두지 않으며
+  (CI가 대신함), 필요할 때만 `bun run check`를 직접 돌립니다.
 - **React Compiler**: 배포 빌드는 Bun 내장 React Compiler(실험 기능)로 `.tsx` 컴포넌트를 컴파일해,
   입력이 그대로인 JSX·계산값을 재사용하는 코드를 빌드 시점에 넣습니다. 그래서 속도만을 위한
   `memo`/`useMemo`/`useCallback`은 직접 쓰지 않습니다. 개발 서버와 `.ts` 파일(훅 등)은 컴파일되지

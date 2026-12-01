@@ -10,3 +10,4 @@ apps/mobile/ios/
 apps/mobile/native/
 capsule/
 /storage/
+/.sftp/

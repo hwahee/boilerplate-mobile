@@ -9,6 +9,7 @@ storage
 .github
 .husky
 *.md
+.sftp
 
 # The mobile app is never part of the server image — it ships through EAS.
 # Its package.json stays visible so the workspace install can read the

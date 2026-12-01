@@ -9,6 +9,7 @@ export const ko: Record<MessageKey, string> = {
 
   'common.loading': '불러오는 중…',
   'common.retry': '다시 시도',
+  'common.tapToDismiss': '탭하면 닫힙니다',
   'common.cancel': '취소',
   'common.delete': '삭제',
   'common.close': '닫기',
@@ -40,6 +41,7 @@ export const ko: Record<MessageKey, string> = {
   'todos.createLabel': '새 할 일 제목',
   'todos.empty': '아직 비어 있어요. 위에서 첫 할 일을 추가해 보세요.',
   'todos.loadFailed': '할 일을 불러오지 못했습니다.',
+  'todos.writeFailed': '변경 사항을 저장하지 못했습니다. {reason}',
   'todos.filterLabel': '상태 필터',
   'todos.filter.all': '전체',
   'todos.filter.open': '진행 중',

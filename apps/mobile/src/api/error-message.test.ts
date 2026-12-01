@@ -13,7 +13,7 @@ describe('errorMessageKey', () => {
       ['VALIDATION_ERROR', 'error.validation'],
       ['NOT_FOUND', 'error.notFound'],
       ['UNAUTHORIZED', 'error.unauthorized'],
-      ['FORBIDDEN', 'error.unauthorized'],
+      ['FORBIDDEN', 'error.forbidden'],
       ['UPGRADE_REQUIRED', 'error.upgradeRequired'],
       ['INTERNAL_ERROR', 'error.internal'],
     ] as const;

@@ -1,6 +1,7 @@
 /**
- * Route table: bottom tabs (Todos / Settings) inside a root stack. The
- * design-system gallery screen is registered in DEV builds only.
+ * Route table: bottom tabs (Todos / Settings) inside a root stack, with the
+ * sign-in screen as a modal over them. The design-system gallery screen is
+ * registered in DEV builds only.
  */
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -11,6 +12,7 @@ import { useLocale } from '../i18n/LocaleProvider';
 import { useTheme } from '../theme/ThemeProvider';
 import { DesignSystemScreen } from '../screens/DesignSystemScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { SignInScreen } from '../screens/SignInScreen';
 import { TodosScreen } from '../screens/TodosScreen';
 import { TESTID } from '../testing/testids';
 import type { MainTabParamList, RootStackParamList } from './types';
@@ -65,6 +67,11 @@ export function RootNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Main" component={MainTabs} />
+      <Stack.Screen
+        name="SignIn"
+        component={SignInScreen}
+        options={{ presentation: 'modal', headerShown: true, title: t('auth.signIn') }}
+      />
       {env.isDev ? (
         <Stack.Screen
           name="DesignSystem"

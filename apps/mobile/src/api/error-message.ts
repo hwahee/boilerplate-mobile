@@ -16,8 +16,9 @@ export function errorMessageKey(error: unknown): MessageKey {
     case 'NOT_FOUND':
       return 'error.notFound';
     case 'UNAUTHORIZED':
-    case 'FORBIDDEN':
       return 'error.unauthorized';
+    case 'FORBIDDEN':
+      return 'error.forbidden';
     case 'UPGRADE_REQUIRED':
       return 'error.upgradeRequired';
     default:

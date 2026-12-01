@@ -107,9 +107,22 @@ export const en = {
   'designSystem.overlays': 'Overlays (modal · sheet · sidebar)',
   'designSystem.disclosure': 'Disclosure (accordion)',
 
+  'auth.signIn': 'Sign in',
+  'auth.signOut': 'Sign out',
+  'auth.signedInAs': 'Signed in as {name}',
+  'auth.signedOut': 'You are not signed in.',
+  'auth.signInMessage':
+    "Only members can save things that stay, like todos. You sign in on the member server's page: it opens in the browser and brings you back here when you are done.",
+  'auth.continueAsGuest': 'Look around without signing in',
+  'auth.signInFailed': 'Sign-in did not finish. You are not signed in — please try again.',
+  'auth.noSignIn': 'This server runs without sign-in: everything is open.',
+  'todos.guestHint': 'Sign in to add, check off and delete todos.',
+  'settings.account': 'Account',
+
   'error.validation': 'The request contains invalid data.',
+  'error.forbidden': 'You are not allowed to do this.',
   'error.notFound': 'The requested resource was not found.',
-  'error.unauthorized': 'You are not allowed to perform this action.',
+  'error.unauthorized': 'Please sign in to continue.',
   'error.upgradeRequired': 'This app version is no longer supported. Please update the app.',
   'error.internal': 'An unexpected error occurred. Please try again.',
   'error.network': 'Network error. Check your connection and try again.',

@@ -19,6 +19,7 @@ export const en = {
 
   'common.loading': 'Loading…',
   'common.retry': 'Retry',
+  'common.tapToDismiss': 'Tap to dismiss',
   'common.cancel': 'Cancel',
   'common.delete': 'Delete',
   'common.close': 'Close',
@@ -51,6 +52,7 @@ export const en = {
   'todos.createLabel': 'New todo title',
   'todos.empty': 'Nothing here yet. Add your first todo above.',
   'todos.loadFailed': 'Could not load todos.',
+  'todos.writeFailed': 'Your change was not saved. {reason}',
   'todos.filterLabel': 'Filter by status',
   'todos.filter.all': 'All',
   'todos.filter.open': 'Open',

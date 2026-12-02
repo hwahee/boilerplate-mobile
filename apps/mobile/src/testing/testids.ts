@@ -47,6 +47,8 @@ export const TESTID = {
     errorRetry: 'todos.error.retry',
     empty: 'todos.empty',
     footerLoading: 'todos.footer.loading',
+    /** Why the last create/toggle/delete failed; tap to dismiss. */
+    writeError: 'todos.write.error',
     /** Shown when a voice search set `?q=` on the route. */
     searchBanner: 'todos.search.banner',
     searchClear: 'todos.search.clear',

@@ -5,12 +5,8 @@
  * Only downstream clones get it. The boilerplate itself merges README changes between its own
  * branches all the time, and the driver would silently drop one side. Without the driver git
  * falls back to its normal merge, so the attribute is harmless here.
- *
- * boilerplate-mobile is a boilerplate too, not a downstream that owns its README: its README is
- * the boilerplate's plus the app, so it keeps merging the boilerplate's README changes by hand.
- * Its own downstreams get the driver like any other.
  */
-const BOILERPLATE = /[/:]hwahee\/boilerplate(-mobile)?(\.git)?$/;
+const BOILERPLATE = /[/:]hwahee\/boilerplate(\.git)?$/;
 
 const git = (...args: string[]) => Bun.spawnSync(['git', ...args], { stderr: 'ignore' });
 
